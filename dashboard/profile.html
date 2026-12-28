@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Profile — Peace Academy</title>
+<meta name="description" content="View and edit your profile, track your progress, and manage your certificates." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {q
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+        },
+        colors: {
+          emerald: {
+            25: '#F4F9F7',
+            50: '#E8F3EF',
+            100: '#C8D0CC',
+            200: '#A3B5B0',
+            300: '#7A958F',
+            400: '#5A7B76',
+            500: '#42635F',
+            600: '#1A9B7E',
+            700: '#147A63',
+            800: '#0F5F4D',
+            900: '#0A3D31',
+          },
+          gold: {
+            300: '#E0C996',
+            400: '#D4B87A',
+            500: '#C9A961',
+            600: '#B8944F',
+          },
+          ink: {
+            50: '#F5F7F6',
+            100: '#E5E9E7',
+            200: '#C8D0CC',
+            400: '#8A9691',
+            500: '#5A6B66',
+            700: '#2A3A35',
+            900: '#0A1F1A',
+          },
+        },
+        boxShadow: {
+          'soft': '0 4px 20px rgba(10, 31, 26, 0.04)',
+          'medium': '0 12px 32px rgba(10, 31, 26, 0.08)',
+          'glow': '0 0 0 1px rgba(15, 95, 77, 0.08), 0 20px 60px rgba(15, 95, 77, 0.12)',
+        },
+      }
+    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #FAFAF7; color: #0A1F1A; }
+  .font-serif { font-family: 'Fraunces', Georgia, serif; }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #F5F7F6; }
+  ::-webkit-scrollbar-thumb { background: #C8D0CC; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8A9691; }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  
+  /* Sidebar Transition */
+  .sidebar-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  
+  /* Card Hover Effects */
+  .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(10, 31, 26, 0.12); }
+
+  /* Active Nav Item */
+  .nav-active {
+    background: linear-gradient(135deg, rgba(15, 95, 77, 0.1), rgba(201, 169, 97, 0.05));
+    color: #0F5F4D;
+    border-right: 3px solid #0F5F4D;
+  }
+
+  /* Tab Active State */
+  .tab-active {
+    color: #0F5F4D;
+    border-bottom: 2px solid #0F5F4D;
+  }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<div class="flex min-h-screen">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside id="sidebar" class="sidebar-transition fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-ink-100 transform -translate-x-full lg:translate-x-0 flex flex-col">
+    <!-- Logo -->
+    <div class="h-16 flex items-center px-6 border-b border-ink-100">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-800 flex items-center justify-center">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <span class="font-serif font-semibold text-lg text-ink-900">Peace Academy</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+      <a href="student.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50 hover:text-emerald-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        Dashboard
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50 hover:text-emerald-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        My Courses
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50 hover:text-emerald-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        Live Classes
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50 hover:text-emerald-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        Assessments
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50 hover:text-emerald-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+        Certificates
+      </a>
+      <a href="#" class="nav-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Profile
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50 hover:text-emerald-800 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Settings
+      </a>
+    </nav>
+
+    <!-- Bottom Actions -->
+    <div class="p-3 border-t border-ink-100 space-y-1">
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+    
+    <!-- TOP HEADER -->
+    <header class="h-16 bg-white/80 backdrop-blur-md border-b border-ink-100 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-40">
+      <div class="flex items-center gap-4">
+        <button id="sidebarToggle" class="lg:hidden p-2 rounded-lg hover:bg-ink-50 text-ink-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="hidden md:flex items-center gap-2 text-sm text-ink-500">
+          <a href="student.html" class="hover:text-emerald-800">Dashboard</a>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <span class="text-emerald-800 font-medium">Profile</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <!-- Notifications -->
+        <button class="relative p-2 rounded-full hover:bg-ink-50 text-ink-500 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-gold-500 rounded-full border-2 border-white"></span>
+        </button>
+
+        <!-- Profile -->
+        <div class="flex items-center gap-3 pl-4 border-l border-ink-100">
+          <div class="text-right hidden sm:block">
+            <div class="text-sm font-semibold text-ink-900">Ahmed Hassan</div>
+            <div class="text-xs text-ink-500">Intermediate Level</div>
+          </div>
+          <div class="relative">
+            <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-9 h-9 rounded-full border-2 border-emerald-100">
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- PROFILE CONTENT -->
+    <div class="flex-1 overflow-y-auto p-4 lg:p-8 space-y-8">
+      
+      <!-- PROFILE HEADER -->
+      <section class="animate-fade-in">
+        <div class="bg-gradient-to-br from-emerald-800 to-emerald-900 rounded-2xl p-6 lg:p-10 text-white relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+          
+          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
+            <div class="relative">
+              <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="w-24 h-24 lg:w-32 lg:h-32 rounded-full border-4 border-white/30 object-cover">
+              <button class="absolute bottom-0 right-0 w-9 h-9 bg-white text-emerald-800 rounded-full flex items-center justify-center hover:bg-emerald-50 transition-colors shadow-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+              </button>
+            </div>
+            <div class="flex-1">
+              <h1 class="font-serif text-3xl lg:text-4xl font-semibold mb-2">Ahmed Hassan</h1>
+              <p class="text-emerald-100 mb-4">ahmed.hassan@email.com</p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-4 py-1.5 bg-white/20 backdrop-blur rounded-full text-sm font-medium">Intermediate Level</span>
+                <span class="px-4 py-1.5 bg-white/10 backdrop-blur rounded-full text-sm">Member since Jan 2026</span>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button class="px-6 py-2.5 bg-white text-emerald-900 rounded-lg font-semibold hover:bg-emerald-50 transition-colors shadow-lg">Edit Profile</button>
+              <a href="student.html" class="px-6 py-2.5 bg-white/10 backdrop-blur border border-white/30 text-white rounded-lg font-semibold hover:bg-white/20 transition-colors">Back to Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS GRID -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 animate-fade-in delay-100">
+        <div class="bg-white rounded-xl p-5 border border-ink-100 shadow-soft card-hover">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-emerald-50 rounded-lg">
+              <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-2xl font-semibold text-ink-900">4</div>
+              <div class="text-sm text-ink-500">Enrolled Courses</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-ink-100 shadow-soft card-hover">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-gold-50 rounded-lg">
+              <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-2xl font-semibold text-ink-900">47</div>
+              <div class="text-sm text-ink-500">Lessons Completed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-ink-100 shadow-soft card-hover">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-emerald-50 rounded-lg">
+              <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-2xl font-semibold text-ink-900">2</div>
+              <div class="text-sm text-ink-500">Certificates Earned</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-5 border border-ink-100 shadow-soft card-hover">
+          <div class="flex items-center gap-4">
+            <div class="p-3 bg-emerald-50 rounded-lg">
+              <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-2xl font-semibold text-ink-900">47.5h</div>
+              <div class="text-sm text-ink-500">Study Hours</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN GRID: TABS & SIDEBAR -->
+      <div class="grid lg:grid-cols-3 gap-8">
+        
+        <!-- LEFT COLUMN: TABS -->
+        <section class="lg:col-span-2 space-y-6 animate-fade-in delay-200">
+          
+          <!-- Tabs -->
+          <div class="bg-white rounded-xl border border-ink-100 shadow-soft overflow-hidden">
+            <div class="flex border-b border-ink-100">
+              <button onclick="switchTab('courses')" id="tab-courses" class="flex-1 px-6 py-4 text-sm font-semibold text-emerald-800 border-b-2 border-emerald-800 bg-emerald-50/50 transition-colors">
+                My Courses
+              </button>
+              <button onclick="switchTab('certificates')" id="tab-certificates" class="flex-1 px-6 py-4 text-sm font-semibold text-ink-500 hover:text-emerald-800 transition-colors">
+                Certificates
+              </button>
+              <button onclick="switchTab('activity')" id="tab-activity" class="flex-1 px-6 py-4 text-sm font-semibold text-ink-500 hover:text-emerald-800 transition-colors">
+                Activity
+              </button>
+            </div>
+
+            <!-- Tab Content: Courses -->
+            <div id="content-courses" class="tab-content p-6 space-y-4">
+              <!-- Course 1 -->
+              <div class="border border-ink-100 rounded-xl p-5 hover:shadow-medium transition-shadow">
+                <div class="flex gap-4">
+                  <div class="w-20 h-20 rounded-lg bg-emerald-100 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-start justify-between gap-4 mb-2">
+                      <div>
+                        <h3 class="font-semibold text-ink-900 mb-1">Qur'an & Tajweed</h3>
+                        <p class="text-sm text-ink-500">Sheikh Abdullah Rahman</p>
+                      </div>
+                      <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">In Progress</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-ink-500 mb-3">
+                      <span>12/48 lessons</span>
+                      <span>•</span>
+                      <span>25% complete</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex-1 h-2 bg-ink-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-emerald-600 rounded-full" style="width: 25%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Course 2 -->
+              <div class="border border-ink-100 rounded-xl p-5 hover:shadow-medium transition-shadow">
+                <div class="flex gap-4">
+                  <div class="w-20 h-20 rounded-lg bg-gold-50 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-start justify-between gap-4 mb-2">
+                      <div>
+                        <h3 class="font-semibold text-ink-900 mb-1">Arabic Language</h3>
+                        <p class="text-sm text-ink-500">Ustadha Fatima Zahra</p>
+                      </div>
+                      <span class="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full">In Progress</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-ink-500 mb-3">
+                      <span>8/32 lessons</span>
+                      <span>•</span>
+                      <span>25% complete</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex-1 h-2 bg-ink-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gold-500 rounded-full" style="width: 25%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Course 3 -->
+              <div class="border border-ink-100 rounded-xl p-5 hover:shadow-medium transition-shadow opacity-75">
+                <div class="flex gap-4">
+                  <div class="w-20 h-20 rounded-lg bg-ink-50 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-8 h-8 text-ink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-start justify-between gap-4 mb-2">
+                      <div>
+                        <h3 class="font-semibold text-ink-900 mb-1">Aqeedah</h3>
+                        <p class="text-sm text-ink-500">Sheikh Omar Farooq</p>
+                      </div>
+                      <span class="px-2.5 py-1 bg-ink-100 text-ink-600 text-xs font-semibold rounded-full">Not Started</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs text-ink-500 mb-3">
+                      <span>0/24 lessons</span>
+                      <span>•</span>
+                      <span>0% complete</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex-1 h-2 bg-ink-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-ink-300 rounded-full" style="width: 0%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab Content: Certificates -->
+            <div id="content-certificates" class="tab-content hidden p-6">
+              <div class="text-center py-12">
+                <div class="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg class="w-8 h-8 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="font-serif text-lg font-semibold text-ink-900 mb-2">No Certificates Yet</h3>
+                <p class="text-ink-500 text-sm mb-6">Complete courses to earn your certificates</p>
+                <button class="px-6 py-2.5 bg-emerald-800 text-white rounded-lg font-semibold hover:bg-emerald-900 transition-colors">Browse Courses</button>
+              </div>
+            </div>
+
+            <!-- Tab Content: Activity -->
+            <div id="content-activity" class="tab-content hidden p-6">
+              <div class="space-y-4">
+                <div class="flex items-start gap-4 p-4 bg-emerald-50 rounded-lg">
+                  <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-semibold text-ink-900 mb-1">Completed Lesson 12</div>
+                    <div class="text-sm text-ink-500">Rules of Meem Saakinah - Qur'an & Tajweed</div>
+                    <div class="text-xs text-ink-400 mt-1">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 bg-gold-50 rounded-lg">
+                  <div class="w-10 h-10 bg-gold-100 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-gold-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-semibold text-ink-900 mb-1">Passed Quiz</div>
+                    <div class="text-sm text-ink-500">Arabic Grammar Module 2 - Score: 92%</div>
+                    <div class="text-xs text-ink-400 mt-1">Yesterday</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="space-y-6 animate-fade-in delay-300">
+          
+          <!-- Personal Information -->
+          <div class="bg-white rounded-xl border border-ink-100 shadow-soft p-6">
+            <h3 class="font-serif text-lg font-semibold text-ink-900 mb-6">Personal Information</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs text-ink-500 mb-1">Full Name</div>
+                <div class="font-semibold text-ink-900">Ahmed Hassan</div>
+              </div>
+              <div>
+                <div class="text-xs text-ink-500 mb-1">Email Address</div>
+                <div class="font-semibold text-ink-900">ahmed.hassan@email.com</div>
+              </div>
+              <div>
+                <div class="text-xs text-ink-500 mb-1">Phone Number</div>
+                <div class="font-semibold text-ink-900">+1 (234) 567-890</div>
+              </div>
+              <div>
+                <div class="text-xs text-ink-500 mb-1">Location</div>
+                <div class="font-semibold text-ink-900">Dubai, UAE</div>
+              </div>
+              <div>
+                <div class="text-xs text-ink-500 mb-1">Timezone</div>
+                <div class="font-semibold text-ink-900">GMT+4 (Gulf Standard Time)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Stats -->
+          <div class="bg-white rounded-xl border border-ink-100 shadow-soft p-6">
+            <h3 class="font-serif text-lg font-semibold text-ink-900 mb-6">Learning Stats</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="text-ink-600">Overall Progress</span>
+                  <span class="font-semibold text-emerald-700">73%</span>
+                </div>
+                <div class="h-2 bg-ink-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-600 rounded-full" style="width: 73%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <span class="text-ink-600">Weekly Goal</span>
+                  <span class="font-semibold text-emerald-700">8.5/10 hrs</span>
+                </div>
+                <div class="h-2 bg-ink-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-gold-500 rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+              <div class="pt-4 border-t border-ink-100 space-y-3">
+                <div class="flex justify-between text-sm">
+                  <span class="text-ink-600">Current Streak</span>
+                  <span class="font-semibold text-ink-900">12 days 🔥</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-ink-600">Attendance Rate</span>
+                  <span class="font-semibold text-ink-900">96%</span>
+                </div>
+                <div class="flex justify-between text-sm">
+                  <span class="text-ink-600">Avg. Quiz Score</span>
+                  <span class="font-semibold text-ink-900">92%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Mobile Sidebar Overlay -->
+<div id="sidebarOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+<script>
+  // Sidebar Toggle
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+  function toggleSidebar() {
+    sidebar.classList.toggle('-translate-x-full');
+    sidebarOverlay.classList.toggle('hidden');
+    document.body.style.overflow = sidebar.classList.contains('-translate-x-full') ? '' : 'hidden';
+  }
+
+  sidebarToggle.addEventListener('click', toggleSidebar);
+  sidebarOverlay.addEventListener('click', toggleSidebar);
+
+  // Tab Switching
+  function switchTab(tabName) {
+    // Hide all tab contents
+    document.querySelectorAll('.tab-content').forEach(content => {
+      content.classList.add('hidden');
+    });
+    
+    // Remove active states from all tabs
+    document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+      tab.classList.remove('text-emerald-800', 'border-b-2', 'border-emerald-800', 'bg-emerald-50/50');
+      tab.classList.add('text-ink-500');
+    });
+    
+    // Show selected tab content
+    document.getElementById('content-' + tabName).classList.remove('hidden');
+    
+    // Activate selected tab
+    const activeTab = document.getElementById('tab-' + tabName);
+    activeTab.classList.remove('text-ink-500');
+    activeTab.classList.add('text-emerald-800', 'border-b-2', 'border-emerald-800', 'bg-emerald-50/50');
+  }
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Live Class — Qur'an & Tajweed | Peace Academy</title>
+<meta name="description" content="Join live interactive class session" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+        },
+        colors: {
+          emerald: {
+            25: '#F4F9F7',
+            50: '#E8F3EF',
+            100: '#C8D0CC',
+            200: '#A3B5B0',
+            300: '#7A958F',
+            400: '#5A7B76',
+            500: '#42635F',
+            600: '#1A9B7E',
+            700: '#147A63',
+            800: '#0F5F4D',
+            900: '#0A3D31',
+          },
+          gold: {
+            300: '#E0C996',
+            400: '#D4B87A',
+            500: '#C9A961',
+            600: '#B8944F',
+          },
+          ink: {
+            50: '#F5F7F6',
+            100: '#E5E9E7',
+            200: '#C8D0CC',
+            400: '#8A9691',
+            500: '#5A6B66',
+            700: '#2A3A35',
+            900: '#0A1F1A',
+          },
+        },
+        boxShadow: {
+          'soft': '0 4px 20px rgba(10, 31, 26, 0.04)',
+          'medium': '0 12px 32px rgba(10, 31, 26, 0.08)',
+          'glow': '0 0 0 1px rgba(15, 95, 77, 0.08), 0 20px 60px rgba(15, 95, 77, 0.12)',
+        },
+      }
+    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: #0A1F1A; color: #FAFAF7; }
+  .font-serif { font-family: 'Fraunces', Georgia, serif; }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.3); opacity: 0; } }
+  
+  .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+  
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+
+  /* Video Container */
+  .video-container {
+    position: relative;
+    background: #000;
+    aspect-ratio: 16/9;
+  }
+
+  /* Chat Message */
+  .chat-message {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  /* Participant Card */
+  .participant-card {
+    transition: all 0.3s ease;
+  }
+  .participant-card:hover {
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* Control Button */
+  .control-btn {
+    transition: all 0.2s ease;
+  }
+  .control-btn:hover {
+    transform: scale(1.05);
+  }
+  .control-btn.active {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+  }
+
+  /* Reaction Animation */
+  @keyframes float-up {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+  }
+  .reaction {
+    animation: float-up 2s ease-out forwards;
+  }
+</style>
+</head>
+<body class="antialiased overflow-hidden">
+
+<div class="flex h-screen">
+
+  <!-- MAIN VIDEO AREA -->
+  <main class="flex-1 flex flex-col min-w-0">
+    
+    <!-- Top Bar -->
+    <header class="h-14 bg-emerald-900/50 backdrop-blur-md border-b border-white/10 flex items-center justify-between px-4 lg:px-6">
+      <div class="flex items-center gap-4">
+        <a href="dashboard/student.html" class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        </a>
+        <div>
+          <h1 class="font-serif font-semibold text-white">Qur'an & Tajweed - Lesson 13</h1>
+          <p class="text-xs text-emerald-200">Sheikh Abdullah Rahman • <span class="flex items-center gap-1 inline-flex"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> Live Now</span></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-white/10 rounded-lg">
+          <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-sm font-medium">45:23</span>
+        </div>
+        <button class="p-2 hover:bg-white/10 rounded-lg transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Video Container -->
+    <div class="flex-1 relative bg-black">
+      <!-- Video Placeholder -->
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center">
+          <div class="w-20 h-20 bg-emerald-800/50 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <p class="text-emerald-200 font-medium">Live class video stream</p>
+          <p class="text-sm text-emerald-400/60 mt-1">Sheikh Abdullah Rahman is teaching</p>
+        </div>
+      </div>
+
+      <!-- Reactions Container -->
+      <div id="reactions-container" class="absolute top-4 right-4 pointer-events-none"></div>
+
+      <!-- Speaker Info Overlay -->
+      <div class="absolute bottom-24 left-4 right-4 md:left-6 md:right-auto md:w-96 bg-gradient-to-t from-black/80 to-transparent p-4 rounded-xl">
+        <div class="flex items-center gap-3">
+          <img src="https://i.pravatar.cc/150?img=12" alt="Instructor" class="w-12 h-12 rounded-full border-2 border-emerald-500">
+          <div>
+            <div class="font-semibold text-white">Sheikh Abdullah Rahman</div>
+            <div class="text-sm text-emerald-200">Senior Quran Instructor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control Bar -->
+      <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 md:p-6">
+        <div class="flex items-center justify-between gap-4">
+          <!-- Left Controls -->
+          <div class="flex items-center gap-2 md:gap-3">
+            <button id="micBtn" onclick="toggleMic()" class="control-btn w-10 h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center backdrop-blur">
+              <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+            </button>
+            <button id="camBtn" onclick="toggleCamera()" class="control-btn w-10 h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center backdrop-blur">
+              <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </button>
+            <button onclick="toggleHand()" class="control-btn w-10 h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center backdrop-blur">
+              <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/></svg>
+            </button>
+            <button onclick="showReactions()" class="control-btn w-10 h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center backdrop-blur md:hidden">
+              <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </button>
+          </div>
+
+          <!-- Center Controls -->
+          <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleChat()" class="control-btn px-3 py-2 md:px-4 md:py-2 bg-white/10 hover:bg-white/20 rounded-lg flex items-center gap-2 backdrop-blur text-sm md:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <span class="hidden md:inline">Chat</span>
+            </button>
+            <button onclick="toggleParticipants()" class="control-btn px-3 py-2 md:px-4 md:py-2 bg-white/10 hover:bg-white/20 rounded-lg flex items-center gap-2 backdrop-blur text-sm md:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+              <span class="hidden md:inline">12</span>
+            </button>
+            <button class="control-btn px-3 py-2 md:px-4 md:py-2 bg-white/10 hover:bg-white/20 rounded-lg flex items-center gap-2 backdrop-blur text-sm md:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span class="hidden md:inline">Notes</span>
+            </button>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="endCall()" class="control-btn w-10 h-10 md:w-12 md:h-12 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-full flex items-center justify-center backdrop-blur">
+              <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3a2 2 0 00-2 2v1c0 8.284 6.716 15 15 15h1a2 2 0 002-2v-3.28a1 1 0 00-.684-.948l-4.493-1.498a1 1 0 00-1.21.502l-1.13 2.257a11.042 11.042 0 01-5.516-5.517l2.257-1.128a1 1 0 00.502-1.21L9.228 3.683A1 1 0 008.279 3H5z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR (Chat & Participants) -->
+  <aside id="sidebar" class="w-80 bg-emerald-900/30 border-l border-white/10 flex flex-col absolute right-0 top-14 bottom-0 transform translate-x-full lg:translate-x-0 transition-transform duration-300 z-50">
+    
+    <!-- Sidebar Tabs -->
+    <div class="flex border-b border-white/10">
+      <button id="tab-chat" onclick="switchSidebarTab('chat')" class="flex-1 px-4 py-3 text-sm font-semibold text-emerald-300 border-b-2 border-emerald-500 bg-white/5">
+        Chat
+      </button>
+      <button id="tab-participants" onclick="switchSidebarTab('participants')" class="flex-1 px-4 py-3 text-sm font-semibold text-emerald-200/60 hover:text-emerald-200">
+        Participants
+      </button>
+    </div>
+
+    <!-- Chat Section -->
+    <div id="content-chat" class="flex-1 flex flex-col overflow-hidden">
+      <!-- Messages -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- System Message -->
+        <div class="chat-message flex justify-center">
+          <span class="px-3 py-1 bg-emerald-800/50 rounded-full text-xs text-emerald-200">Class started</span>
+        </div>
+
+        <!-- Message 1 -->
+        <div class="chat-message flex gap-3">
+          <img src="https://i.pravatar.cc/150?img=12" alt="Sheikh" class="w-8 h-8 rounded-full flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline gap-2">
+              <span class="text-sm font-semibold text-emerald-200">Sheikh Abdullah</span>
+              <span class="text-xs text-emerald-400/60">10:00 AM</span>
+            </div>
+            <p class="text-sm text-gray-200 mt-0.5">Assalamu Alaikum everyone! Let's begin today's lesson on the rules of Meem Saakinah.</p>
+          </div>
+        </div>
+
+        <!-- Message 2 -->
+        <div class="chat-message flex gap-3">
+          <img src="https://i.pravatar.cc/150?img=33" alt="Student" class="w-8 h-8 rounded-full flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline gap-2">
+              <span class="text-sm font-semibold text-emerald-200">Ahmed Hassan</span>
+              <span class="text-xs text-emerald-400/60">10:01 AM</span>
+            </div>
+            <p class="text-sm text-gray-200 mt-0.5">Wa Alaikum Assalam Sheikh!</p>
+          </div>
+        </div>
+
+        <!-- Message 3 -->
+        <div class="chat-message flex gap-3">
+          <img src="https://i.pravatar.cc/150?img=44" alt="Student" class="w-8 h-8 rounded-full flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline gap-2">
+              <span class="text-sm font-semibold text-emerald-200">Fatima Zahra</span>
+              <span class="text-xs text-emerald-400/60">10:02 AM</span>
+            </div>
+            <p class="text-sm text-gray-200 mt-0.5">Can you please repeat the rules of Ikhfa?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="p-4 border-t border-white/10">
+        <div class="flex gap-2">
+          <input type="text" id="chatInput" placeholder="Type a message..." class="flex-1 px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-sm focus:outline-none focus:border-emerald-500 text-white placeholder-emerald-200/40" onkeypress="handleChatKeypress(event)">
+          <button onclick="sendMessage()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Participants Section -->
+    <div id="content-participants" class="hidden flex-1 overflow-y-auto p-4">
+      <div class="mb-4">
+        <div class="text-xs text-emerald-400/60 mb-2">Host (1)</div>
+        <div class="participant-card flex items-center gap-3 p-3 rounded-lg bg-white/5">
+          <div class="relative">
+            <img src="https://i.pravatar.cc/150?img=12" alt="Sheikh" class="w-10 h-10 rounded-full">
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-emerald-900 rounded-full"></span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-semibold text-white">Sheikh Abdullah Rahman</div>
+            <div class="text-xs text-emerald-400/60">Instructor</div>
+          </div>
+          <span class="px-2 py-0.5 bg-emerald-600/30 text-emerald-300 text-xs rounded-full">Host</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs text-emerald-400/60 mb-2">Participants (11)</div>
+        <div class="space-y-2">
+          <div class="participant-card flex items-center gap-3 p-3 rounded-lg bg-white/5">
+            <div class="relative">
+              <img src="https://i.pravatar.cc/150?img=11" alt="Ahmed" class="w-10 h-10 rounded-full">
+              <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-emerald-900 rounded-full"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold text-white">Ahmed Hassan</div>
+              <div class="text-xs text-emerald-400/60">You</div>
+            </div>
+          </div>
+
+          <div class="participant-card flex items-center gap-3 p-3 rounded-lg bg-white/5">
+            <div class="relative">
+              <img src="https://i.pravatar.cc/150?img=44" alt="Fatima" class="w-10 h-10 rounded-full">
+              <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-emerald-900 rounded-full"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold text-white">Fatima Zahra</div>
+              <div class="text-xs text-emerald-400/60">Active now</div>
+            </div>
+          </div>
+
+          <div class="participant-card flex items-center gap-3 p-3 rounded-lg bg-white/5">
+            <div class="relative">
+              <div class="w-10 h-10 rounded-full bg-emerald-700 flex items-center justify-center text-sm font-semibold">OK</div>
+              <span class="absolute bottom-0 right-0 w-3 h-3 bg-gray-500 border-2 border-emerald-900 rounded-full"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold text-white">Omar Khalid</div>
+              <div class="text-xs text-emerald-400/60">Away</div>
+            </div>
+          </div>
+
+          <div class="participant-card flex items-center gap-3 p-3 rounded-lg bg-white/5">
+            <div class="relative">
+              <div class="w-10 h-10 rounded-full bg-gold-600 flex items-center justify-center text-sm font-semibold">SA</div>
+              <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-emerald-900 rounded-full"></span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold text-white">Sara Ahmed</div>
+              <div class="text-xs text-emerald-400/60">Active now</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Reactions Menu (Mobile) -->
+<div id="reactions-menu" class="hidden fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-emerald-800/90 backdrop-blur-lg rounded-2xl p-4 shadow-2xl z-50">
+  <div class="flex gap-3">
+    <button onclick="sendReaction('')" class="text-2xl hover:scale-125 transition-transform">👍</button>
+    <button onclick="sendReaction('❤️')" class="text-2xl hover:scale-125 transition-transform">❤️</button>
+    <button onclick="sendReaction('🎉')" class="text-2xl hover:scale-125 transition-transform">🎉</button>
+    <button onclick="sendReaction('😮')" class="text-2xl hover:scale-125 transition-transform">😮</button>
+    <button onclick="sendReaction('😢')" class="text-2xl hover:scale-125 transition-transform">😢</button>
+  </div>
+</div>
+
+<script>
+  // Sidebar Toggle
+  function toggleChat() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('translate-x-full');
+    switchSidebarTab('chat');
+  }
+
+  function toggleParticipants() {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.remove('translate-x-full');
+    switchSidebarTab('participants');
+  }
+
+  // Sidebar Tabs
+  function switchSidebarTab(tab) {
+    // Hide all content
+    document.getElementById('content-chat').classList.add('hidden');
+    document.getElementById('content-participants').classList.add('hidden');
+    
+    // Reset tab styles
+    document.getElementById('tab-chat').classList.remove('text-emerald-300', 'border-b-2', 'border-emerald-500', 'bg-white/5');
+    document.getElementById('tab-chat').classList.add('text-emerald-200/60');
+    document.getElementById('tab-participants').classList.remove('text-emerald-300', 'border-b-2', 'border-emerald-500', 'bg-white/5');
+    document.getElementById('tab-participants').classList.add('text-emerald-200/60');
+    
+    // Show selected content
+    document.getElementById('content-' + tab).classList.remove('hidden');
+    
+    // Activate tab
+    const activeTab = document.getElementById('tab-' + tab);
+    activeTab.classList.remove('text-emerald-200/60');
+    activeTab.classList.add('text-emerald-300', 'border-b-2', 'border-emerald-500', 'bg-white/5');
+  }
+
+  // Chat Functions
+  function handleChatKeypress(event) {
+    if (event.key === 'Enter') {
+      sendMessage();
+    }
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const message = input.value.trim();
+    
+    if (message) {
+      const messagesDiv = document.getElementById('chat-messages');
+      const time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+      
+      const messageHTML = `
+        <div class="chat-message flex gap-3 animate-fade-in">
+          <img src="https://i.pravatar.cc/150?img=11" alt="You" class="w-8 h-8 rounded-full flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-baseline gap-2">
+              <span class="text-sm font-semibold text-emerald-200">Ahmed Hassan</span>
+              <span class="text-xs text-emerald-400/60">${time}</span>
+            </div>
+            <p class="text-sm text-gray-200 mt-0.5">${escapeHtml(message)}</p>
+          </div>
+        </div>
+      `;
+      
+      messagesDiv.insertAdjacentHTML('beforeend', messageHTML);
+      input.value = '';
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Controls
+  function toggleMic() {
+    const btn = document.getElementById('micBtn');
+    btn.classList.toggle('active');
+    // Add mic off icon when muted
+  }
+
+  function toggleCamera() {
+    const btn = document.getElementById('camBtn');
+    btn.classList.toggle('active');
+  }
+
+  function toggleHand() {
+    // Show raised hand animation
+    sendReaction('✋');
+  }
+
+  function showReactions() {
+    const menu = document.getElementById('reactions-menu');
+    menu.classList.toggle('hidden');
+  }
+
+  function sendReaction(emoji) {
+    const container = document.getElementById('reactions-container');
+    const reaction = document.createElement('div');
+    reaction.className = 'reaction text-4xl absolute right-4';
+    reaction.textContent = emoji;
+    reaction.style.bottom = '100px';
+    
+    container.appendChild(reaction);
+    
+    setTimeout(() => {
+      reaction.remove();
+    }, 2000);
+    
+    // Hide reactions menu if open
+    document.getElementById('reactions-menu').classList.add('hidden');
+  }
+
+  function endCall() {
+    if (confirm('Are you sure you want to leave the class?')) {
+      window.location.href = 'dashboard/student.html';
+    }
+  }
+
+  // Simulate incoming messages
+  setTimeout(() => {
+    const messagesDiv = document.getElementById('chat-messages');
+    const messageHTML = `
+      <div class="chat-message flex gap-3 animate-fade-in">
+        <img src="https://i.pravatar.cc/150?img=44" alt="Fatima" class="w-8 h-8 rounded-full flex-shrink-0">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline gap-2">
+            <span class="text-sm font-semibold text-emerald-200">Fatima Zahra</span>
+            <span class="text-xs text-emerald-400/60">10:05 AM</span>
+          </div>
+          <p class="text-sm text-gray-200 mt-0.5">JazakAllah Khair Sheikh!</p>
+        </div>
+      </div>
+    `;
+    messagesDiv.insertAdjacentHTML('beforeend', messageHTML);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }, 5000);
+</script>
+
+</body>
+</html>
+

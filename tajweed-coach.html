@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tilawah Practice Studio — Peace Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+          serif: ['Fraunces', 'Georgia', 'serif'],
+          arabic: ['Amiri', 'serif'],
+        },
+        colors: {
+          emerald: { 25: '#F4F9F7', 50: '#E8F3EF', 100: '#C8D0CC', 200: '#A3B5B0', 300: '#7A958F', 400: '#5A7B76', 500: '#42635F', 600: '#1A9B7E', 700: '#147A63', 800: '#0F5F4D', 900: '#0A3D31' },
+          gold: { 300: '#E0C996', 400: '#D4B87A', 500: '#C9A961', 600: '#B8944F' },
+          ink: { 50: '#F5F7F6', 100: '#E5E9E7', 200: '#C8D0CC', 400: '#8A9691', 500: '#5A6B66', 700: '#2A3A35', 900: '#0A1F1A' },
+        },
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; background: #FAFAF7; color: #0A1F1A; }
+  .font-arabic { font-family: 'Amiri', serif; }
+  
+  @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.4); opacity: 0; } }
+  .pulse-ring::before {
+    content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+    border-radius: 50%; background: inherit; animation: pulse-ring 2s infinite; z-index: -1;
+  }
+  
+  /* Custom Audio Player Styling */
+  audio { width: 100%; height: 40px; }
+  audio::-webkit-media-controls-panel { background-color: #F5F7F6; }
+  audio::-webkit-media-controls-current-time-display,
+  audio::-webkit-media-controls-time-remaining-display { color: #0A1F1A; }
+
+  .card-hover { transition: all 0.3s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(10, 31, 26, 0.12); }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="flex min-h-screen">
+  <!-- SIDEBAR -->
+  <aside class="hidden lg:flex w-64 bg-white border-r border-ink-100 flex-col fixed h-full">
+    <div class="h-16 flex items-center px-6 border-b border-ink-100">
+      <div class="w-8 h-8 rounded-lg bg-emerald-800 flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      </div>
+      <span class="font-serif font-semibold text-lg ml-3">Peace Academy</span>
+    </div>
+    <nav class="flex-1 py-6 px-3 space-y-1">
+      <a href="student.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-ink-500 hover:bg-ink-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6z"/></svg> Dashboard
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-emerald-800 bg-emerald-50 border-r-3 border-emerald-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg> Practice Studio
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 lg:ml-64 p-4 lg:p-8">
+    
+    <!-- Header -->
+    <header class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="font-serif text-3xl font-bold text-ink-900">Tilawah Practice Studio</h1>
+        <p class="text-ink-500 mt-1">Listen, record, compare, and perfect your recitation.</p>
+      </div>
+    </header>
+
+    <!-- The Verse -->
+    <div class="bg-white rounded-2xl border border-ink-100 shadow-soft p-8 text-center mb-8">
+      <div class="text-sm font-semibold text-emerald-700 uppercase tracking-wider mb-4">Surah Al-Fatiha • Verse 1</div>
+      <p class="font-arabic text-4xl lg:text-5xl text-ink-900 leading-loose" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="text-ink-500 mt-4 italic">"In the name of Allah, the Entirely Merciful, the Especially Merciful."</p>
+    </div>
+
+    <!-- Comparison Grid -->
+    <div class="grid md:grid-cols-2 gap-6 mb-8">
+      
+      <!-- Reference Audio -->
+      <div class="bg-white rounded-2xl border border-ink-100 shadow-soft p-6 card-hover">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink-900">Reference Recitation</h3>
+            <p class="text-sm text-ink-500">Sheikh Mahmoud Khalil Al-Husary</p>
+          </div>
+        </div>
+        <!-- Replace the src below with your actual hosted audio file -->
+        <audio controls class="w-full rounded-lg" src="https://server8.mp3quran.net/husr/001.mp3"></audio>
+        <p class="text-xs text-ink-400 mt-3 text-center">Listen carefully to the Makharij and rhythm before recording.</p>
+      </div>
+
+      <!-- User Recording -->
+      <div class="bg-white rounded-2xl border border-ink-100 shadow-soft p-6 card-hover relative">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 rounded-full bg-gold-50 flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6 text-gold-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink-900">Your Recitation</h3>
+            <p class="text-sm text-ink-500" id="recording-status">Ready to record</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-4">
+          <button id="recordBtn" onclick="toggleRecording()" class="relative w-16 h-16 bg-red-500 hover:bg-red-600 text-white rounded-full flex items-center justify-center shadow-lg transition-all transform hover:scale-105">
+            <svg id="micIcon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+            <svg id="stopIcon" class="w-8 h-8 hidden" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </button>
+          
+          <audio id="userAudio" controls class="w-full rounded-lg hidden"></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice Notes -->
+    <div class="bg-white rounded-2xl border border-ink-100 shadow-soft p-6 lg:p-8">
+      <div class="flex items-center gap-3 mb-4">
+        <svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        <h3 class="font-serif text-xl font-semibold text-ink-900">Self-Correction Notes</h3>
+      </div>
+      <p class="text-sm text-ink-500 mb-4">After comparing your audio with the Sheikh's, write down what you need to improve for your next attempt.</p>
+      <textarea id="practiceNotes" class="w-full p-4 border border-ink-100 rounded-xl bg-ink-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none h-32 text-ink-900" placeholder="e.g., I need to hold the Madd in 'Ar-Rahman' for 2 counts. My Qalqalah on the Qaf needs to be stronger..."></textarea>
+      <div class="flex justify-end mt-4">
+        <button onclick="saveNotes()" class="px-6 py-2.5 bg-emerald-800 text-white rounded-lg font-semibold hover:bg-emerald-900 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          Save Notes
+        </button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  let mediaRecorder;
+  let audioChunks = [];
+  let isRecording = false;
+
+  async function toggleRecording() {
+    const btn = document.getElementById('recordBtn');
+    const micIcon = document.getElementById('micIcon');
+    const stopIcon = document.getElementById('stopIcon');
+    const status = document.getElementById('recording-status');
+    const userAudio = document.getElementById('userAudio');
+
+    if (!isRecording) {
+      // START RECORDING
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = event => {
+          audioChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+          const audioUrl = URL.createObjectURL(audioBlob);
+          
+          userAudio.src = audioUrl;
+          userAudio.classList.remove('hidden');
+          status.textContent = "Recording saved. Listen and compare!";
+          status.classList.add('text-emerald-700');
+        };
+
+        mediaRecorder.start();
+        
+        // UI Updates
+        isRecording = true;
+        micIcon.classList.add('hidden');
+        stopIcon.classList.remove('hidden');
+        btn.classList.replace('bg-red-500', 'bg-red-600');
+        status.textContent = "Recording... Tap to stop.";
+        status.classList.remove('text-emerald-700');
+        status.classList.add('text-red-500');
+        userAudio.classList.add('hidden');
+
+      } catch (err) {
+        alert("Please allow microphone access to use this feature.");
+        console.error("Error accessing microphone:", err);
+      }
+
+    } else {
+      // STOP RECORDING
+      mediaRecorder.stop();
+      mediaRecorder.stream.getTracks().forEach(track => track.stop());
+      
+      // UI Updates
+      isRecording = false;
+      micIcon.classList.remove('hidden');
+      stopIcon.classList.add('hidden');
+      btn.classList.replace('bg-red-600', 'bg-red-500');
+    }
+  }
+
+  function saveNotes() {
+    const notes = document.getElementById('practiceNotes').value;
+    if(notes.trim() === "") {
+      alert("Please write some notes before saving.");
+      return;
+    }
+    // In a real app, this would save to a database. Here we just show success.
+    alert("Notes saved successfully! Keep up the great work.");
+  }
+</script>
+</body>
+</html>
+
